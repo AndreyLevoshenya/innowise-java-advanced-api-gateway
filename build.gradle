@@ -1,0 +1,23 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version libs.versions.springboot
+}
+
+group = 'com.inno'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation libs.springboot.starter.webflux
+    implementation libs.springcloud.starter.gateway.server.webflux
+    implementation libs.springboot.starter.oauth2.resource.server
+
+    testImplementation libs.springboot.starter.test
+}
+
+tasks.named('bootJar') {
+    archiveFileName = 'api-gateway.jar'
+}
