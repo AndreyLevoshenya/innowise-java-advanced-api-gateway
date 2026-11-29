@@ -1,0 +1,26 @@
+package com.inno.apigateway.dto;
+
+import jakarta.validation.constraints.*;
+
+import java.time.LocalDate;
+import java.util.UUID;
+
+public record CreateUserDtoRequest(
+        UUID id,
+        @NotBlank(message = "Name must not be blank")
+        @Size(max = 100, message = "Name must not exceed 100 characters")
+        String name,
+        @NotBlank(message = "Surname must not be blank")
+        @Size(max = 100, message = "Surname must not exceed 100 characters")
+        String surname,
+        @NotNull(message = "Birth date is required")
+        @Past(message = "Birth date must be in the past")
+        LocalDate birthDate,
+        @NotBlank(message = "Email must not be blank")
+        @Email(message = "Email must be valid")
+        @Size(max = 255, message = "Email must not exceed 255 characters")
+        String email,
+        @NotNull(message = "Active status is required")
+        Boolean active
+) {
+}
