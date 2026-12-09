@@ -30,14 +30,12 @@ spring:
             - id: user-service
               uri: ${USER_SERVICE_URL:http://localhost:8082}
               predicates:
-                - Path=/api/v1/users/**
-                - Path=/api/v1/cards/**
+                - Path=/api/v1/users/**,/api/v1/cards/**
 
             - id: order-service
               uri: ${ORDER_SERVICE_URL:http://localhost:8083}
               predicates:
-                - Path=/api/v1/orders/**
-                - Path=/api/v1/items/**
+                - Path=/api/v1/orders/**,/api/v1/items/**
 
             - id: payment-service
               uri: ${PAYMENT_SERVICE_URL:http://localhost:8084}
