@@ -28,7 +28,8 @@ public class RegistrationService {
         CredentialsDtoRequest credentialsRequest =
                 new CredentialsDtoRequest(
                         request.username(),
-                        request.password()
+                        request.password(),
+                        "api-gateway"
                 );
 
         return authServiceClient.post()
