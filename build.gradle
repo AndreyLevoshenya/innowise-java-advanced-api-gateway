@@ -14,6 +14,7 @@ dependencies {
     implementation libs.springboot.starter.webflux
     implementation libs.springcloud.starter.gateway.server.webflux
     implementation libs.springboot.starter.oauth2.resource.server
+    implementation libs.springboot.starter.actuator
 
     testImplementation libs.springboot.starter.test
 }
