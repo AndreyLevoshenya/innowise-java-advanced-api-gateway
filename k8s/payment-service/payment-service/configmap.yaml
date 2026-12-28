@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: payment-service-config
+  namespace: microservices
+
+data:
+  SPRING_PROFILES_ACTIVE: docker
+  SERVER_PORT: "8080"
+
+  MONGODB_URI: mongodb://mongodb:27017/payment_service_db
+  KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+
+  JWT_PUBLIC_KEY_PATH: file:/run/keys/public.pem
