@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: user-service-config
+  namespace: microservices
+
+data:
+  SPRING_PROFILES_ACTIVE: docker
+  SERVER_PORT: "8080"
+
+  SPRING_DATASOURCE_URL: jdbc:postgresql://user-service-postgres:5432/user_service_db
+
+  SPRING_DATA_REDIS_HOST: user-service-redis
+  SPRING_DATA_REDIS_PORT: "6379"
+
+  JWT_PUBLIC_KEY_PATH: file:/run/keys/public.pem
