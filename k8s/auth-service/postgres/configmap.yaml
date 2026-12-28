@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: auth-service-postgres-config
+  namespace: microservices
+
+data:
+  POSTGRES_DB: auth_service_db
