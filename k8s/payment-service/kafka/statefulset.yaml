@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: StatefulSet
+
+metadata:
+  name: kafka
+  namespace: microservices
+
+spec:
+  serviceName: kafka-headless
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: kafka
+
+  template:
+    metadata:
+      labels:
+        app: kafka
+
+    spec:
+      containers:
+        - name: kafka
+          image: confluentinc/cp-kafka:7.9.0
+
+          ports:
+            - name: internal
+              containerPort: 29092
+
+            - name: controller
+              containerPort: 29093
+
+          envFrom:
+            - configMapRef:
+                name: kafka-config
+
+          volumeMounts:
+            - name: kafka-data
+              mountPath: /var/lib/kafka/data
+
+          startupProbe:
+            exec:
+              command:
+                - bash
+                - -c
+                - kafka-topics --bootstrap-server localhost:29092 --list
+            periodSeconds: 10
+            failureThreshold: 30
+            timeoutSeconds: 10
+
+          readinessProbe:
+            exec:
+              command:
+                - bash
+                - -c
+                - kafka-topics --bootstrap-server localhost:29092 --list
+            periodSeconds: 10
+            timeoutSeconds: 10
+
+          livenessProbe:
+            exec:
+              command:
+                - bash
+                - -c
+                - kafka-broker-api-versions --bootstrap-server localhost:29092
+            periodSeconds: 20
+            timeoutSeconds: 10
+
+  volumeClaimTemplates:
+    - metadata:
+        name: kafka-data
+
+      spec:
+        accessModes:
+          - ReadWriteOnce
+
+        resources:
+          requests:
+            storage: 5Gi

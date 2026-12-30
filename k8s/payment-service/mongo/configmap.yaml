@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: payment-service-mongo-config
+  namespace: microservices
+
+data:
+  MONGO_INITDB_DATABASE: payment_service_db
